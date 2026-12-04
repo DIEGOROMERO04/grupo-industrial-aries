@@ -1,4 +1,6 @@
 ---
+import { Menu, X } from 'lucide-astro';
+
 const pathname = new URL(Astro.request.url).pathname;
 const navItems = [
   { label: 'Inicio', href: '/' },
@@ -9,18 +11,18 @@ const navItems = [
 ---
 
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-[#B8863B]/40 text-[#3D2314] shadow-xs">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between">
-    <!-- Logotipo Oficial Completo (Letras sin deformar y alineadas en bloque) -->
-    <a href="/" class="flex items-center gap-3.5 group">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+    <!-- Logotipo Oficial Responsivo (Se escala limpio en celular sin cortarse) -->
+    <a href="/" class="flex items-center gap-2 sm:gap-3.5 group min-w-0">
       <img
         src="/imagenes/icono-a.jpg"
         alt="Emblema Aries"
-        class="h-16 sm:h-20 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+        class="h-11 sm:h-16 md:h-20 w-auto object-contain shrink-0 transition-transform duration-300 group-hover:scale-105"
       />
 
       <svg
         viewBox="0 0 380 105"
-        class="h-16 sm:h-20 w-auto overflow-visible"
+        class="h-11 sm:h-16 md:h-20 w-auto max-w-[200px] sm:max-w-none overflow-visible"
         aria-label="Grupo Industrial Aries - Soluciones que impulsan tu industria"
       >
         <defs>
@@ -31,7 +33,6 @@ const navItems = [
           </linearGradient>
         </defs>
 
-        <!-- 1. GRUPO INDUSTRIAL (Solo ajusta el espaciado entre letras, sin estirarlas) -->
         <text
           x="4"
           y="18"
@@ -47,8 +48,6 @@ const navItems = [
           GRUPO INDUSTRIAL
         </text>
 
-        <!-- 2. ARIES -->
-        <!-- Letra A (Arco redondeado) -->
         <path
           d="M4 77 L4 47 C4 32 18 24 38 24 C58 24 72 32 72 47 L72 77 C72 80 69 82 65 82 C61 82 58 80 58 77 L58 62 L18 62 L18 77 C18 80 15 82 11 82 C7 82 4 80 4 77 Z M18 51 L58 51 L58 47 C58 39 50 35 38 35 C26 35 18 39 18 47 Z"
           fill="#3D2314"
@@ -56,7 +55,6 @@ const navItems = [
           style="animation-delay: 100ms;"
         />
 
-        <!-- Letra R -->
         <path
           d="M86 30 C86 26 89 24 94 24 L128 24 C145 24 155 31 155 43 C155 51 149 57 139 59 L154 77 C156 80 153 82 149 82 C145 82 143 80 140 78 L124 60 L100 60 L100 77 C100 80 98 82 93 82 C88 82 86 80 86 77 Z M100 35 L100 50 L126 50 C135 50 141 48 141 43 C141 38 135 35 126 35 Z"
           fill="#3D2314"
@@ -64,7 +62,6 @@ const navItems = [
           style="animation-delay: 200ms;"
         />
 
-        <!-- Letra I -->
         <rect
           x="171"
           y="24"
@@ -76,7 +73,6 @@ const navItems = [
           style="animation-delay: 300ms;"
         />
 
-        <!-- Letra E (Barra superior dorada metálica) -->
         <g
           class="opacity-0 animate-[aparecerLetra_0.45s_ease-out_forwards]"
           style="animation-delay: 400ms;"
@@ -88,7 +84,6 @@ const navItems = [
           />
         </g>
 
-        <!-- Letra S -->
         <path
           d="M284 68 C286 65 291 65 296 67 C303 70 313 71 325 71 C338 71 345 68 345 64 C345 60 338 58 322 56 C298 54 284 49 284 39 C284 30 297 24 320 24 C334 24 345 26 354 30 C358 32 358 36 355 38 C352 40 347 40 343 38 C335 35 327 34 319 34 C308 34 302 36 302 39 C302 43 308 45 324 47 C348 49 363 54 363 65 C363 75 349 82 324 82 C308 82 294 79 286 75 C282 73 282 70 284 68 Z"
           fill="#3D2314"
@@ -96,7 +91,6 @@ const navItems = [
           style="animation-delay: 500ms;"
         />
 
-        <!-- 3. SOLUCIONES QUE IMPULSAN TU INDUSTRIA (Solo ajusta el espaciado entre letras, sin estirarlas) -->
         <text
           x="4"
           y="101"
@@ -114,8 +108,8 @@ const navItems = [
       </svg>
     </a>
 
-    <!-- Navegación -->
-    <nav class="hidden md:flex items-center gap-8">
+    <!-- Navegación Escritorio -->
+    <nav class="hidden lg:flex items-center gap-8">
       {navItems.map((item) => {
         const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
         return (
@@ -133,7 +127,8 @@ const navItems = [
       })}
     </nav>
 
-    <div class="flex items-center gap-3">
+    <!-- Botón Cotizar en Escritorio -->
+    <div class="hidden lg:flex items-center gap-3">
       <a
         href="/productos#cotizar"
         class="bg-[#3D2314] hover:bg-[#B8863B] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors shadow-xs"
@@ -141,5 +136,54 @@ const navItems = [
         Solicitar Cotización
       </a>
     </div>
+
+    <!-- Botón Menú Hamburguesa en Celular -->
+    <button
+      id="mobile-menu-btn"
+      type="button"
+      aria-label="Abrir menú"
+      class="lg:hidden p-2 rounded-lg text-[#3D2314] hover:bg-[#FAF6EE] border border-[#E5D3B3] shrink-0"
+    >
+      <Menu id="icon-open" class="w-6 h-6" />
+      <X id="icon-close" class="w-6 h-6 hidden" />
+    </button>
+  </div>
+
+  <!-- Panel Desplegable en Celular -->
+  <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-[#E5D3B3] px-4 pt-3 pb-5 space-y-2 shadow-lg">
+    {navItems.map((item) => {
+      const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
+      return (
+        <a
+          href={item.href}
+          class={`block px-3 py-2.5 rounded-lg text-base font-semibold ${
+            isActive ? 'bg-[#FAF6EE] text-[#B8863B]' : 'text-[#3D2314] hover:bg-[#FAF6EE]'
+          }`}
+        >
+          {item.label}
+        </a>
+      );
+    })}
+    <div class="pt-2">
+      <a
+        href="/productos#cotizar"
+        class="block w-full text-center bg-[#3D2314] hover:bg-[#B8863B] text-white text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
+      >
+        Solicitar Cotización
+      </a>
+    </div>
   </div>
 </header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  const iconOpen = document.getElementById('icon-open');
+  const iconClose = document.getElementById('icon-close');
+
+  btn?.addEventListener('click', () => {
+    menu?.classList.toggle('hidden');
+    iconOpen?.classList.toggle('hidden');
+    iconClose?.classList.toggle('hidden');
+  });
+</script>
