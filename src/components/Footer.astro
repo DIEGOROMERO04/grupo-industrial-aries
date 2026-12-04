@@ -1,0 +1,56 @@
+---
+import { MessageCircle, MapPin, Phone, Globe } from 'lucide-astro';
+---
+
+<footer class="bg-[#2D2926] text-stone-300 border-t-4 border-[#B8863B] mt-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+    <div>
+      <h3 class="text-white font-bold text-lg mb-1">Grupo Industrial Aries</h3>
+      <p class="text-xs uppercase tracking-widest text-[#D4A857] mb-3">Soluciones que Impulsan tu Industria</p>
+      <p class="text-sm text-stone-300/85 leading-relaxed mb-4">
+        Comercialización y suministro confiable de insumos, materiales y soluciones integrales para proyectos de infraestructura e industria.
+      </p>
+      <p class="text-xs text-[#D4A857] flex items-center gap-2 font-medium">
+        <Globe class="w-4 h-4" /> ://giaries.com.mx
+      </p>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Contacto y Ubicación</h4>
+      <ul class="space-y-3 text-sm text-stone-300/85">
+        <li class="flex items-start gap-2.5">
+          <MapPin class="w-4 h-4 text-[#D4A857] shrink-0 mt-1" />
+          <span>Circuito Salomón #16 Interior 2, Col. Sanctorum, Cuautlancingo, Puebla, C.P. 72730.</span>
+        </li>
+        <li class="flex items-center gap-2.5">
+          <Phone class="w-4 h-4 text-[#D4A857] shrink-0" />
+          <a href="tel:2229856078" class="hover:text-white transition-colors">Tel. 222 985 60 78</a>
+        </li>
+      </ul>
+    </div>
+
+    <div>
+      <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Navegación</h4>
+      <ul class="space-y-2 text-sm text-stone-300/85">
+        <li><a href="/" class="hover:text-[#D4A857] transition-colors">Inicio</a></li>
+        <li><a href="/empresa" class="hover:text-[#D4A857] transition-colors">Empresa</a></li>
+        <li><a href="/industrias" class="hover:text-[#D4A857] transition-colors">Industrias</a></li>
+        <li><a href="/productos" class="hover:text-[#D4A857] transition-colors">Productos y Fichas Técnicas</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="border-t border-stone-700/80 py-6 text-center text-xs text-stone-400">
+    Copyright © {new Date().getFullYear()} Grupo Industrial Aries. Todos los derechos reservados.
+  </div>
+</footer>
+
+<a
+  href="https://wa.me."
+  target="_blank"
+  rel="noopener noreferrer"
+  aria-label="Contactar por WhatsApp"
+  class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-500 text-white p-4 rounded-full shadow-xl transition-transform hover:scale-105 flex items-center gap-2"
+>
+  <MessageCircle class="w-6 h-6" />
+</a>

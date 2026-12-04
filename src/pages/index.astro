@@ -1,16 +1,129 @@
 ---
+import MainLayout from '../layouts/MainLayout.astro';
+import { ArrowRight, ShieldCheck, PackageCheck, Truck, CheckCircle2 } from 'lucide-astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<MainLayout title="Inicio">
+  <!-- Hero Principal con Paleta Oficial Grafito y Dorado -->
+  <section class="bg-white py-8 lg:py-12 border-b border-stone-200/70">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-6">
+          <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#9A6B26] bg-[#FAF6EE] border border-[#E5D3B3] px-3.5 py-1.5 rounded-full mb-5">
+            Soluciones que Impulsan tu Industria
+          </span>
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-[#2D2926] tracking-tight leading-tight mb-5">
+            Soluciones Integrales en Infraestructura e Industria
+          </h1>
+          <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-8">
+            Suministro confiable de insumos, materiales y especialidades industriales con respaldo técnico, calidad garantizada y logística oportuna.
+          </p>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="/productos"
+              class="bg-[#2D2926] hover:bg-[#B8863B] text-white font-semibold px-7 py-3.5 rounded-lg inline-flex items-center gap-2 transition-colors shadow-sm"
+            >
+              Ver Productos <ArrowRight class="w-4 h-4" />
+            </a>
+            <a
+              href="/empresa"
+              class="bg-[#FAF6EE] hover:bg-[#F2E9D8] text-[#2D2926] border border-[#E5D3B3] font-semibold px-7 py-3.5 rounded-lg transition-colors"
+            >
+              Conocer Empresa
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative rounded-2xl overflow-hidden shadow-lg border border-stone-200 bg-[#FAF6EE] p-4">
+            <img
+              src="/imagenes/costales-aries.jpg"
+              alt="Línea de Productos Grupo Industrial Aries"
+              class="w-full h-[360px] sm:h-[410px] object-contain rounded-xl bg-white"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Pilares Corporativos -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="reveal bg-[#FAF6EE] p-8 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+        <div class="w-12 h-12 rounded-xl bg-white text-[#B8863B] shadow-xs flex items-center justify-center mb-5">
+          <Truck class="w-6 h-6" />
+        </div>
+        <h2 class="text-lg font-bold text-[#2D2926] mb-2">Suministro Confiable</h2>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Abastecimiento continuo y entregas programadas para proyectos de infraestructura e industria sin contratiempos.
+        </p>
+      </div>
+
+      <div class="reveal bg-[#FAF6EE] p-8 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+        <div class="w-12 h-12 rounded-xl bg-white text-[#B8863B] shadow-xs flex items-center justify-center mb-5">
+          <ShieldCheck class="w-6 h-6" />
+        </div>
+        <h2 class="text-lg font-bold text-[#2D2926] mb-2">Calidad Garantizada</h2>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Insumos certificados bajo estrictos estándares técnicos, trazabilidad por lote y documentación completa.
+        </p>
+      </div>
+
+      <div class="reveal bg-[#FAF6EE] p-8 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+        <div class="w-12 h-12 rounded-xl bg-white text-[#B8863B] shadow-xs flex items-center justify-center mb-5">
+          <PackageCheck class="w-6 h-6" />
+        </div>
+        <h2 class="text-lg font-bold text-[#2D2926] mb-2">Respaldo Operativo</h2>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Empaques de alta resistencia, almacenamiento controlado y atención personalizada por volumen o proyecto.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bloque Corporativo -->
+  <section class="bg-[#FAF6EE]/60 py-20 border-y border-[#E5D3B3]/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="reveal rounded-2xl overflow-hidden shadow-md border border-stone-200">
+          <img
+            src="/imagenes/insumos.jpg"
+            alt="Infraestructura y logística industrial"
+            class="w-full h-[380px] object-cover"
+          />
+        </div>
+
+        <div class="reveal">
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9A6B26]">Respaldo en Infraestructura</span>
+          <h2 class="text-3xl font-bold text-[#2D2926] mt-2 mb-5">
+            Aliado Estratégico para Proyectos Industriales y de Infraestructura
+          </h2>
+          <p class="text-stone-600 leading-relaxed mb-6">
+            En Grupo Industrial Aries brindamos soluciones integrales de abastecimiento, combinando experiencia técnica, calidad verificada y entregas oportunas.
+          </p>
+          <ul class="space-y-3 mb-8 text-sm text-stone-700">
+            <li class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-5 h-5 text-[#B8863B] shrink-0" />
+              <span>Catálogo especializado de insumos y materiales industriales</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-5 h-5 text-[#B8863B] shrink-0" />
+              <span>Fichas técnicas y hojas de seguridad disponibles en PDF</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <CheckCircle2 class="w-5 h-5 text-[#B8863B] shrink-0" />
+              <span>Atención comercial directa desde Cuautlancingo, Puebla</span>
+            </li>
+          </ul>
+          <a
+            href="/productos"
+            class="bg-[#2D2926] hover:bg-[#B8863B] text-white font-semibold px-6 py-3 rounded-lg inline-flex items-center gap-2 transition-colors"
+          >
+            Ver Catálogo y Fichas <ArrowRight class="w-4 h-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</MainLayout>
