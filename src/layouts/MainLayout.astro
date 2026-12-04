@@ -53,7 +53,46 @@ const {
 
       // Se ejecuta al cargar la página
       revelarElementos();
-      document.addEventListener('astro:page-load', revelarElementos);
+            const animarContadores = () => {
+        const contadores = document.querySelectorAll<HTMLElement>('.contador');
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                const el = entry.target as HTMLElement;
+                const objetivo = Number(el.getAttribute('data-target') || 0);
+                const prefijo = el.getAttribute('data-prefix') || '';
+                const sufijo = el.getAttribute('data-suffix') || '';
+                const duracion = 1500;
+                const inicio = performance.now();
+
+                const actualizar = (ahora: number) => {
+                  const progreso = Math.min((ahora - inicio) / duracion, 1);
+                  const easeOut = 1 - Math.pow(1 - progreso, 3);
+                  const valorActual = Math.floor(easeOut * objetivo);
+                  el.textContent = `${prefijo}${valorActual}${sufijo}`;
+
+                  if (progreso < 1) {
+                    requestAnimationFrame(actualizar);
+                  } else {
+                    el.textContent = `${prefijo}${objetivo}${sufijo}`;
+                  }
+                };
+
+                requestAnimationFrame(actualizar);
+                observer.unobserve(el);
+              }
+            });
+          },
+          { threshold: 0.3 }
+        );
+
+        contadores.forEach((c) => observer.observe(c));
+      };
+
+      animarContadores();
+      document.addEventListener('astro:page-load', animarContadores);
+
     </script>
   </body>
 </html>
