@@ -1,45 +1,45 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { ArrowRight, ShieldCheck, PackageCheck, Truck, CheckCircle2 } from 'lucide-astro';
+import { ArrowRight, CheckCircle2, FileText } from 'lucide-astro';
 ---
 
 <MainLayout title="Inicio">
-  <!-- Hero Principal con Paleta Oficial Grafito y Dorado -->
-  <section class="bg-white py-8 lg:py-12 border-b border-stone-200/70">
+  <!-- 1. Hero Principal con Fotografía Industrial -->
+  <section class="bg-white py-10 lg:py-16 border-b border-[#E5D3B3]/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div class="lg:col-span-6">
           <span class="inline-block text-xs font-bold uppercase tracking-widest text-[#9A6B26] bg-[#FAF6EE] border border-[#E5D3B3] px-3.5 py-1.5 rounded-full mb-5">
             Soluciones que Impulsan tu Industria
           </span>
-          <h1 class="text-4xl sm:text-5xl font-extrabold text-[#2D2926] tracking-tight leading-tight mb-5">
-            Soluciones Integrales en la Industria química
+          <h1 class="text-4xl sm:text-5xl font-extrabold text-[#3D2314] tracking-tight leading-tight mb-5">
+            Soluciones Integrales en la Industria Química
           </h1>
           <p class="text-base sm:text-lg text-stone-600 leading-relaxed mb-8">
-            Suministro confiable de insumos, materiales y especialidades industriales con respaldo técnico, calidad garantizada y logística oportuna.
+            Abastecimiento confiable de materias primas e insumos industriales con calidad certificada y entregas puntuales.
           </p>
           <div class="flex flex-wrap gap-4">
             <a
               href="/productos"
-              class="bg-[#2D2926] hover:bg-[#B8863B] text-white font-semibold px-7 py-3.5 rounded-lg inline-flex items-center gap-2 transition-colors shadow-sm"
+              class="bg-[#3D2314] hover:bg-[#B8863B] text-white font-semibold px-7 py-3.5 rounded-lg inline-flex items-center gap-2 transition-colors shadow-xs"
             >
               Ver Productos <ArrowRight class="w-4 h-4" />
             </a>
             <a
-              href="/empresa"
-              class="bg-[#FAF6EE] hover:bg-[#F2E9D8] text-[#2D2926] border border-[#E5D3B3] font-semibold px-7 py-3.5 rounded-lg transition-colors"
+              href="/contacto"
+              class="bg-[#FAF6EE] hover:bg-[#F2E9D8] text-[#3D2314] border border-[#E5D3B3] font-semibold px-7 py-3.5 rounded-lg transition-colors"
             >
-              Conocer Empresa
+              Solicitar Cotización
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-6">
-          <div class="relative rounded-2xl overflow-hidden shadow-lg border border-stone-200 bg-[#FAF6EE] p-4">
+          <div class="relative rounded-2xl overflow-hidden shadow-md border border-[#E5D3B3] bg-[#FAF6EE] p-3">
             <img
-              src="/imagenes/costales-aries.jpg"
-              alt="Línea de Productos Grupo Industrial Aries"
-              class="w-full h-[360px] sm:h-[410px] object-contain rounded-xl bg-white"
+              src="/imagenes/insumos.jpg"
+              alt="Insumos y Soluciones Grupo Industrial Aries"
+              class="w-full h-[330px] sm:h-[390px] object-cover rounded-xl bg-white"
             />
           </div>
         </div>
@@ -47,153 +47,139 @@ import { ArrowRight, ShieldCheck, PackageCheck, Truck, CheckCircle2 } from 'luci
     </div>
   </section>
 
-  <!-- 3 Pilares Corporativos -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="reveal bg-[#FAF6EE] p-8 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-        <div class="w-12 h-12 rounded-xl bg-white text-[#B8863B] shadow-xs flex items-center justify-center mb-5">
-          <Truck class="w-6 h-6" />
+  <!-- 2. Franja de Indicadores Clave -->
+  <section class="bg-[#3D2314] text-white py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center divide-y sm:divide-y-0 sm:divide-x divide-stone-700/80">
+        <div class="pt-4 sm:pt-0">
+          <span class="contador block text-3xl sm:text-4xl font-extrabold text-[#E6A972]" data-target="50" data-prefix="+">+50</span>
+          <span class="text-xs uppercase tracking-wider text-stone-300 mt-1 block">Insumos y Materias Primas</span>
         </div>
-        <h2 class="text-lg font-bold text-[#2D2926] mb-2">Suministro Confiable</h2>
-        <p class="text-sm text-stone-600 leading-relaxed">
-          Abastecimiento continuo y entregas programadas para proyectos de infraestructura e industria sin contratiempos.
-        </p>
-      </div>
-
-      <div class="reveal bg-[#FAF6EE] p-8 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-        <div class="w-12 h-12 rounded-xl bg-white text-[#B8863B] shadow-xs flex items-center justify-center mb-5">
-          <ShieldCheck class="w-6 h-6" />
+        <div class="pt-4 sm:pt-0">
+          <span class="contador block text-3xl sm:text-4xl font-extrabold text-[#E6A972]" data-target="100" data-suffix="%">100%</span>
+          <span class="text-xs uppercase tracking-wider text-stone-300 mt-1 block">Trazabilidad y Calidad</span>
         </div>
-        <h2 class="text-lg font-bold text-[#2D2926] mb-2">Calidad Garantizada</h2>
-        <p class="text-sm text-stone-600 leading-relaxed">
-          Insumos certificados bajo estrictos estándares técnicos, trazabilidad por lote y documentación completa.
-        </p>
-      </div>
-
-      <div class="reveal bg-[#FAF6EE] p-8 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
-        <div class="w-12 h-12 rounded-xl bg-white text-[#B8863B] shadow-xs flex items-center justify-center mb-5">
-          <PackageCheck class="w-6 h-6" />
+        <div class="pt-4 sm:pt-0">
+          <span class="contador block text-3xl sm:text-4xl font-extrabold text-[#E6A972]" data-target="24" data-suffix=" hrs">24 hrs</span>
+          <span class="text-xs uppercase tracking-wider text-stone-300 mt-1 block">Respuesta en Cotizaciones</span>
         </div>
-        <h2 class="text-lg font-bold text-[#2D2926] mb-2">Respaldo Operativo</h2>
-        <p class="text-sm text-stone-600 leading-relaxed">
-          Empaques de alta resistencia, almacenamiento controlado y atención personalizada por volumen o proyecto.
-        </p>
       </div>
     </div>
   </section>
 
-  <!-- Bloque Corporativo -->
-  <section class="bg-[#FAF6EE]/60 py-20 border-y border-[#E5D3B3]/60">
+  <!-- 3. Tarjetas Visuales con Fotografía -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div class="bg-[#FAF6EE] rounded-2xl border border-[#E5D3B3]/80 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+        <img
+          src="/imagenes/logistica.jpg"
+          alt="Suministro y logística"
+          class="w-full h-48 object-cover"
+        />
+        <div class="p-6">
+          <h2 class="text-lg font-bold text-[#3D2314] mb-1.5">Suministro Confiable</h2>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Entregas programadas desde Puebla para mantener su producción sin interrupciones.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-[#FAF6EE] rounded-2xl border border-[#E5D3B3]/80 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+        <img
+          src="/imagenes/laboratorio.jpg"
+          alt="Control de calidad química"
+          class="w-full h-48 object-cover"
+        />
+        <div class="p-6">
+          <h2 class="text-lg font-bold text-[#3D2314] mb-1.5">Calidad Garantizada</h2>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Insumos seleccionados con trazabilidad por lote y certificación de pureza.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-[#FAF6EE] rounded-2xl border border-[#E5D3B3]/80 overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:shadow-md">
+        <img
+          src="/imagenes/almacen.jpg"
+          alt="Almacenamiento y empaque resistente"
+          class="w-full h-48 object-cover"
+        />
+        <div class="p-6">
+          <h2 class="text-lg font-bold text-[#3D2314] mb-1.5">Respaldo Operativo</h2>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Empaques de alta resistencia y atención personalizada por volumen o tarima.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Bloque Corporativo con Fotografía Real -->
+  <section class="bg-[#FAF6EE]/60 py-16 border-y border-[#E5D3B3]/60">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-        <div class="reveal rounded-2xl overflow-hidden shadow-md border border-stone-200">
+        <div class="rounded-2xl overflow-hidden shadow-md border border-[#E5D3B3]">
           <img
-            src="/imagenes/insumos.jpg"
-            alt="Infraestructura y logística industrial"
-            class="w-full h-[380px] object-cover"
+            src="/imagenes/planta.jpg"
+            alt="Operación industrial y control técnico"
+            class="w-full h-[360px] object-cover"
           />
         </div>
 
-        <div class="reveal">
-          <span class="text-xs font-bold uppercase tracking-widest text-[#9A6B26]">Respaldo en Infraestructura</span>
-          <h2 class="text-3xl font-bold text-[#2D2926] mt-2 mb-5">
-            Aliado Estratégico para Proyectos Industriales y de Infraestructura
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-[#9A6B26]">Respaldo Industrial</span>
+          <h2 class="text-3xl font-bold text-[#3D2314] mt-2 mb-4">
+            Aliado Estratégico para su Cadena de Suministro
           </h2>
           <p class="text-stone-600 leading-relaxed mb-6">
-            En Grupo Industrial Aries brindamos soluciones integrales de abastecimiento, combinando experiencia técnica, calidad verificada y entregas oportunas.
+            Atendemos requerimientos comerciales e industriales con control de lote, documentación técnica y logística directa.
           </p>
           <ul class="space-y-3 mb-8 text-sm text-stone-700">
             <li class="flex items-center gap-2.5">
               <CheckCircle2 class="w-5 h-5 text-[#B8863B] shrink-0" />
-              <span>Catálogo especializado de insumos y materiales industriales</span>
+              <span>Amplio catálogo de materias primas e insumos</span>
+            </li>
+            <li class="flex items-center gap-2.5">
+              <FileText class="w-5 h-5 text-[#B8863B] shrink-0" />
+              <span>Fichas técnicas y hojas de seguridad (HDS) disponibles</span>
             </li>
             <li class="flex items-center gap-2.5">
               <CheckCircle2 class="w-5 h-5 text-[#B8863B] shrink-0" />
-              <span>Fichas técnicas y hojas de seguridad disponibles en PDF</span>
-            </li>
-            <li class="flex items-center gap-2.5">
-              <CheckCircle2 class="w-5 h-5 text-[#B8863B] shrink-0" />
-              <span>Atención comercial directa desde Cuautlancingo, Puebla</span>
+              <span>Atención directa desde Puebla, Puebla</span>
             </li>
           </ul>
-          <a
-            href="/productos"
-            class="bg-[#2D2926] hover:bg-[#B8863B] text-white font-semibold px-6 py-3 rounded-lg inline-flex items-center gap-2 transition-colors"
-          >
-            Ver Catálogo y Fichas <ArrowRight class="w-4 h-4" />
-          </a>
+          <div class="flex flex-wrap gap-4">
+            <a
+              href="/empresa"
+              class="bg-[#3D2314] hover:bg-[#B8863B] text-white font-semibold px-6 py-3 rounded-lg inline-flex items-center gap-2 transition-colors"
+            >
+              Sobre Nosotros <ArrowRight class="w-4 h-4" />
+            </a>
+            <a
+              href="/productos"
+              class="text-sm font-bold text-[#3D2314] hover:text-[#B8863B] inline-flex items-center gap-1.5 px-4 py-3 transition-colors"
+            >
+              Ver lista de productos →
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </section>
-    <!-- Sección Sectores / Enlace directo a Industrias -->
-  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-    <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+
+  <!-- 5. Cierre CTA Directo a Contacto -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="bg-[#3D2314] text-white rounded-2xl p-8 md:p-12 flex flex-col md:flex-row items-center justify-between gap-6 shadow-md">
       <div>
-        <span class="text-xs font-bold uppercase tracking-widest text-[#B8863B]">Sectores que Impulsamos</span>
-        <h2 class="text-3xl font-bold text-[#3D2314] mt-2">Industrias que Atendemos</h2>
+        <span class="text-xs font-bold uppercase tracking-widest text-[#E6A972]">Atención Inmediata</span>
+        <h2 class="text-2xl sm:text-3xl font-bold mt-1 mb-2">¿Busca un insumo o materia prima en específico?</h2>
+        <p class="text-sm text-[#E6D5C3]">Contáctenos hoy mismo para revisar disponibilidad y tiempos de entrega.</p>
       </div>
       <a
-        href="/industrias"
-        class="text-sm font-bold text-[#B8863B] hover:text-[#3D2314] inline-flex items-center gap-1.5 transition-colors"
+        href="/contacto"
+        class="bg-[#B8863B] hover:bg-[#D4A64A] text-white font-bold px-7 py-4 rounded-lg inline-flex items-center gap-2 shrink-0 transition-colors"
       >
-        Ver todas las industrias <ArrowRight class="w-4 h-4" />
-      </a>
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-      <a
-        href="/industrias"
-        class="reveal group bg-[#FAF6EE] p-7 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between"
-      >
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#B8863B]">Sector 01</span>
-          <h3 class="font-bold text-lg text-[#3D2314] mt-1 mb-2 group-hover:text-[#B8863B] transition-colors">
-            Tratamiento de Aguas
-          </h3>
-          <p class="text-sm text-stone-600 leading-relaxed mb-5">
-            Insumos especializados para potabilización, suavizadores industriales y saneamiento de aguas residuales.
-          </p>
-        </div>
-        <span class="text-xs font-bold uppercase tracking-wider text-[#3D2314] group-hover:text-[#B8863B] inline-flex items-center gap-1">
-          Explorar sector <ArrowRight class="w-3.5 h-3.5" />
-        </span>
-      </a>
-
-      <a
-        href="/industrias"
-        class="reveal group bg-[#FAF6EE] p-7 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between"
-      >
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#B8863B]">Sector 02</span>
-          <h3 class="font-bold text-lg text-[#3D2314] mt-1 mb-2 group-hover:text-[#B8863B] transition-colors">
-            Manufactura y Procesos Químicos
-          </h3>
-          <p class="text-sm text-stone-600 leading-relaxed mb-5">
-            Materias primas con trazabilidad por lote y fichas técnicas para formulación y producción industrial.
-          </p>
-        </div>
-        <span class="text-xs font-bold uppercase tracking-wider text-[#3D2314] group-hover:text-[#B8863B] inline-flex items-center gap-1">
-          Explorar sector <ArrowRight class="w-3.5 h-3.5" />
-        </span>
-      </a>
-
-      <a
-        href="/industrias"
-        class="reveal group bg-[#FAF6EE] p-7 rounded-2xl border border-[#E5D3B3]/80 transition-all duration-300 hover:-translate-y-1 hover:shadow-md flex flex-col justify-between"
-      >
-        <div>
-          <span class="text-xs font-bold uppercase tracking-wider text-[#B8863B]">Sector 03</span>
-          <h3 class="font-bold text-lg text-[#3D2314] mt-1 mb-2 group-hover:text-[#B8863B] transition-colors">
-            Industria Alimentaria y Textil
-          </h3>
-          <p class="text-sm text-stone-600 leading-relaxed mb-5">
-            Abastecimiento continuo y empaque de alta resistencia para líneas de procesamiento y transformación.
-          </p>
-        </div>
-        <span class="text-xs font-bold uppercase tracking-wider text-[#3D2314] group-hover:text-[#B8863B] inline-flex items-center gap-1">
-          Explorar sector <ArrowRight class="w-3.5 h-3.5" />
-        </span>
+        Ir a Contacto <ArrowRight class="w-4 h-4" />
       </a>
     </div>
   </section>

@@ -1,193 +1,147 @@
 ---
 import MainLayout from '../layouts/MainLayout.astro';
-import { productos } from '../data/productos';
-import { FileDown, Send } from 'lucide-astro';
-
-const categorias = ['Todos', 'Sales Industriales', 'Químicos'];
+import { listaProductos } from '../data/productos';
+import { FileText, Search, ArrowRight, CheckSquare } from 'lucide-astro';
 ---
 
 <MainLayout title="Productos">
-  <section class="bg-[#3D2314] text-white py-16">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <span class="text-xs font-bold uppercase tracking-widest text-[#E6A972]">Catálogo Técnico</span>
+  <!-- Encabezado con Fotografía Industrial -->
+  <section class="relative bg-[#3D2314] text-white py-14 overflow-hidden">
+    <img
+      src="/imagenes/laboratorio.jpg"
+      alt="Catálogo de productos industriales"
+      class="absolute inset-0 w-full h-full object-cover opacity-20"
+    />
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#E6A972]">Línea Comercial e Industrial</span>
       <h1 class="text-4xl font-extrabold mt-2">Productos</h1>
-      <p class="text-[#E6D5C3] text-sm mt-3 max-w-2xl">
-        Consulte nuestras presentaciones de 25 kg, recomendaciones de almacenamiento y descargue la Ficha Técnica y Hoja de Seguridad (PDF).
-      </p>
     </div>
   </section>
 
   <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
-    <div class="flex flex-wrap gap-2 mb-10" id="filtros">
-      {categorias.map((cat, idx) => (
-        <button
-          type="button"
-          data-categoria={cat}
-          class={`filtro-btn px-5 py-2.5 rounded-lg text-sm font-semibold transition-all cursor-pointer ${
-            idx === 0
-              ? 'bg-[#3D2314] text-white shadow-xs'
-              : 'bg-[#FAF6EE] text-[#3D2314] border border-[#E6D5C3] hover:border-[#B8863B]'
-          }`}
-        >
-          {cat}
-        </button>
-      ))}
-    </div>
-
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8" id="grid-productos">
-      {productos.map((prod) => (
-        <article
-          data-cat={prod.categoria}
-          class="producto-card bg-white rounded-xl border border-[#E6D5C3] shadow-xs overflow-hidden flex flex-col justify-between"
-        >
-          <div>
-            <div class="relative h-56 overflow-hidden bg-[#FAF6EE] p-4">
-              <img src={prod.imagen} alt={prod.nombre} class="w-full h-full object-contain rounded-lg bg-white" />
-              <span class="absolute top-4 left-4 text-xs font-bold uppercase tracking-wider text-white bg-[#B8863B] px-3 py-1 rounded-md shadow-xs">
-                {prod.categoria}
-              </span>
-              <span class="absolute top-4 right-4 text-xs font-mono text-white bg-[#3D2314]/90 px-2.5 py-1 rounded">
-                {prod.codigo}
-              </span>
-            </div>
-
-            <div class="p-7">
-              <h2 class="text-xl font-bold text-[#3D2314] mb-1">{prod.nombre}</h2>
-              <p class="text-xs font-semibold text-[#B8863B] mb-3">{prod.especificacion}</p>
-              <p class="text-sm text-stone-600 leading-relaxed mb-5">{prod.descripcion}</p>
-
-              <div class="flex flex-wrap gap-1.5">
-                {prod.aplicaciones.map((app) => (
-                  <span class="text-[11px] bg-[#FAF6EE] text-[#3D2314] border border-[#E6D5C3]/70 px-2.5 py-1 rounded-md font-medium">
-                    {app}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </div>
-
-          <div class="px-7 py-4 bg-[#FAF6EE] border-t border-[#E6D5C3] flex items-center justify-between gap-3">
-            <a
-              href={prod.pdfUrl}
-              target="_blank"
-              class="inline-flex items-center gap-2 bg-[#B8863B] hover:bg-[#3D2314] text-white text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors shadow-xs"
-            >
-              <FileDown class="w-4 h-4" />
-              Ficha Técnica y HDS (PDF)
-            </a>
-            <a
-              href="#cotizar"
-              class="text-xs font-bold text-[#3D2314] hover:text-[#B8863B] transition-colors"
-            >
-              Cotizar producto →
-            </a>
-          </div>
-        </article>
-      ))}
-    </div>
-
-        <!-- Formulario de Cotización Centrado y Proporcionado -->
-    <div id="cotizar" class="mt-20 max-w-4xl mx-auto bg-[#FAF6EE] rounded-2xl border border-[#E5D3B3] shadow-xs p-8 md:p-12 scroll-mt-24">
-      <div class="max-w-2xl mx-auto">
-        <span class="text-xs font-bold uppercase tracking-widest text-[#B8863B]">Atención Comercial</span>
-        <h2 class="text-3xl font-bold text-[#3D2314] mt-1 mb-2">Solicitar Cotización</h2>
-        <p class="text-sm text-stone-600 mb-8">
-          Indique el producto, presentación y cantidad requerida para enviarle nuestra propuesta comercial a la brevedad.
-        </p>
-
-        <form class="space-y-5" action="#" method="POST">
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Nombre completo</label>
-              <input
-                type="text"
-                name="nombre"
-                required
-                class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]"
-                placeholder="Nombre del contacto"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Empresa</label>
-              <input
-                type="text"
-                name="empresa"
-                required
-                class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]"
-                placeholder="Razón social o empresa"
-              />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div>
-              <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Correo corporativo</label>
-              <input
-                type="email"
-                name="email"
-                required
-                class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]"
-                placeholder="correo@empresa.com"
-              />
-            </div>
-            <div>
-              <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Teléfono / WhatsApp</label>
-              <input
-                type="tel"
-                name="telefono"
-                required
-                class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]"
-                placeholder="222 000 0000"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Producto(s) y cantidad a cotizar</label>
-            <textarea
-              name="mensaje"
-              rows="4"
-              required
-              class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]"
-              placeholder="Especifique los insumos o productos a cotizar, presentación, volumen y lugar de entrega..."
-            ></textarea>
-          </div>
-
-          <button
-            type="submit"
-            class="w-full sm:w-auto bg-[#3D2314] hover:bg-[#B8863B] text-white font-semibold px-8 py-3.5 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer shadow-xs"
-          >
-            <Send class="w-4 h-4" /> Solicitar Cotización
-          </button>
-        </form>
+    <!-- Buscador instantáneo + Instrucción -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+      <div class="w-full max-w-md relative">
+        <Search class="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+        <input
+          type="text"
+          id="buscador-productos"
+          placeholder="Filtrar producto por nombre..."
+          class="w-full pl-10 pr-4 py-2.5 rounded-lg border border-[#E5D3B3] bg-[#FAF6EE]/60 text-sm text-[#3D2314] focus:outline-none focus:border-[#B8863B]"
+        />
       </div>
+      <p class="text-xs font-medium text-stone-600 flex items-center gap-1.5">
+        <CheckSquare class="w-4 h-4 text-[#B8863B]" />
+        Marque uno o varios productos para cotizarlos juntos
+      </p>
+    </div>
+
+    <!-- Lista en 3 columnas con selección múltiple -->
+    <ul id="lista-quimicos" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-3">
+      {[...listaProductos]
+        .sort((a, b) => a.nombre.localeCompare(b.nombre, 'es'))
+        .map((item) => (
+          <li class="item-producto flex items-center justify-between py-2.5 px-2 rounded-lg border-b border-stone-200/80 hover:bg-[#FAF6EE]/70 transition-colors">
+            <label class="flex items-center gap-3 min-w-0 pr-2 cursor-pointer select-none flex-grow">
+              <input
+                type="checkbox"
+                value={item.nombre}
+                class="check-producto w-4 h-4 rounded border-[#B8863B] text-[#3D2314] focus:ring-[#B8863B] accent-[#3D2314] cursor-pointer shrink-0"
+              />
+              <span class="nombre-producto text-sm sm:text-[15px] font-medium text-[#3D2314] truncate">
+                {item.nombre}
+              </span>
+            </label>
+
+            {item.pdfUrl && (
+              <a
+                href={item.pdfUrl}
+                target="_blank"
+                title="Descargar Ficha Técnica PDF"
+                class="text-xs font-semibold text-[#B8863B] hover:text-[#3D2314] inline-flex items-center gap-1 shrink-0 bg-[#FAF6EE] px-2 py-1 rounded border border-[#E5D3B3]/70"
+              >
+                <FileText class="w-3.5 h-3.5" /> PDF
+              </a>
+            )}
+          </li>
+        ))}
+    </ul>
+
+    <!-- Banner fijo abajo -->
+    <div class="mt-16 bg-[#FAF6EE] border border-[#E5D3B3] rounded-xl p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="text-lg sm:text-xl font-bold text-[#3D2314] text-center sm:text-left">
+        ¿Está interesado en alguno de nuestros productos?
+      </p>
+      <a
+        href="/contacto"
+        class="bg-[#3D2314] hover:bg-[#B8863B] text-white text-sm font-bold uppercase tracking-wider px-7 py-3.5 rounded-lg inline-flex items-center gap-2 transition-colors shrink-0"
+      >
+        Contáctenos <ArrowRight class="w-4 h-4" />
+      </a>
     </div>
   </section>
+
+  <!-- Barra Flotante cuando el cliente selecciona 1 o más productos -->
+  <div
+    id="barra-seleccion"
+    class="hidden fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-[92%] max-w-xl bg-[#3D2314] text-white px-5 py-4 rounded-xl shadow-2xl border border-[#B8863B] flex items-center justify-between gap-4"
+  >
+    <div>
+      <span id="contador-seleccion" class="font-bold text-sm text-[#E6A972] block">
+        0 productos seleccionados
+      </span>
+      <span class="text-xs text-stone-300">Listos para enviar en su cotización</span>
+    </div>
+    <a
+      id="btn-cotizar-lista"
+      href="/contacto"
+      class="bg-[#B8863B] hover:bg-[#D4A64A] text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-lg inline-flex items-center gap-1.5 transition-colors shrink-0"
+    >
+      Cotizar lista <ArrowRight class="w-4 h-4" />
+    </a>
+  </div>
 </MainLayout>
 
 <script>
-  const botones = document.querySelectorAll('.filtro-btn');
-  const tarjetas = document.querySelectorAll('.producto-card');
+  const input = document.getElementById('buscador-productos') as HTMLInputElement;
+  const items = document.querySelectorAll<HTMLLIElement>('.item-producto');
+  const checkboxes = document.querySelectorAll<HTMLInputElement>('.check-producto');
+  const barra = document.getElementById('barra-seleccion');
+  const contador = document.getElementById('contador-seleccion');
+  const btnCotizar = document.getElementById('btn-cotizar-lista') as HTMLAnchorElement;
 
-  botones.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const cat = btn.getAttribute('data-categoria');
-
-      botones.forEach((b) => {
-        b.classList.remove('bg-[#3D2314]', 'text-white', 'shadow-xs');
-        b.classList.add('bg-[#FAF6EE]', 'text-[#3D2314]', 'border', 'border-[#E6D5C3]');
-      });
-      btn.classList.remove('bg-[#FAF6EE]', 'text-[#3D2314]', 'border', 'border-[#E6D5C3]');
-      btn.classList.add('bg-[#3D2314]', 'text-white', 'shadow-xs');
-
-      tarjetas.forEach((card) => {
-        const cardCat = card.getAttribute('data-cat');
-        if (cat === 'Todos' || cardCat === cat) {
-          (card as HTMLElement).style.display = 'flex';
-        } else {
-          (card as HTMLElement).style.display = 'none';
-        }
-      });
+  // Buscador
+  input?.addEventListener('input', () => {
+    const texto = input.value.toLowerCase().trim();
+    items.forEach((li) => {
+      const nombre = li.querySelector('.nombre-producto')?.textContent?.toLowerCase() || '';
+      li.style.display = nombre.includes(texto) ? 'flex' : 'none';
     });
   });
+
+  // Selección múltiple
+  const actualizarSeleccion = () => {
+    const seleccionados = Array.from(checkboxes)
+      .filter((chk) => chk.checked)
+      .map((chk) => chk.value);
+
+    if (seleccionados.length > 0) {
+      barra?.classList.remove('hidden');
+      if (contador) {
+        contador.textContent =
+          seleccionados.length === 1
+            ? '1 producto seleccionado'
+            : `${seleccionados.length} productos seleccionados`;
+      }
+      if (btnCotizar) {
+        const params = new URLSearchParams();
+        params.set('productos', seleccionados.join(', '));
+        btnCotizar.href = `/contacto?${params.toString()}`;
+      }
+    } else {
+      barra?.classList.add('hidden');
+    }
+  };
+
+  checkboxes.forEach((chk) => chk.addEventListener('change', actualizarSeleccion));
 </script>

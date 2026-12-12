@@ -1,0 +1,126 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { MapPin, Phone, Globe, Clock, Send } from 'lucide-astro';
+---
+
+<MainLayout title="Contacto">
+  <section class="bg-[#3D2314] text-white py-14">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#E6A972]">Atención Comercial</span>
+      <h1 class="text-4xl font-extrabold mt-2">Contacto</h1>
+    </div>
+  </section>
+
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+      <!-- Columna Izquierda: Datos + Mapa Visual -->
+      <div class="lg:col-span-5 space-y-6">
+        <div>
+          <h2 class="text-2xl font-bold text-[#3D2314] mb-3">Comuníquese con Nosotros</h2>
+          <p class="text-sm text-stone-600 leading-relaxed">
+            Nuestro equipo comercial está listo para atender sus requerimientos de insumos, disponibilidad, fichas técnicas y cotizaciones por volumen.
+          </p>
+        </div>
+
+        <div class="bg-[#FAF6EE] p-6 rounded-xl border border-[#E5D3B3] space-y-5 text-sm">
+          <div class="flex items-start gap-3">
+            <MapPin class="w-5 h-5 text-[#B8863B] shrink-0 mt-0.5" />
+            <div>
+              <span class="font-bold text-[#3D2314] block">Dirección</span>
+              <span class="text-stone-600">Puebla, Puebla</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <Phone class="w-5 h-5 text-[#B8863B] shrink-0 mt-0.5" />
+            <div>
+              <span class="font-bold text-[#3D2314] block">Teléfono y WhatsApp</span>
+              <span class="text-stone-600">## #### ####</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <Clock class="w-5 h-5 text-[#B8863B] shrink-0 mt-0.5" />
+            <div>
+              <span class="font-bold text-[#3D2314] block">Horario de Atención</span>
+              <span class="text-stone-600">Lunes a Viernes: 8:30 a.m. – 6:00 p.m.</span>
+            </div>
+          </div>
+
+          <div class="flex items-start gap-3">
+            <Globe class="w-5 h-5 text-[#B8863B] shrink-0 mt-0.5" />
+            <div>
+              <span class="font-bold text-[#3D2314] block">Sitio Web</span>
+              <span class="text-stone-600">https://giaries.com.mx</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Mapa de Ubicación (Puebla, Puebla) -->
+<!-- Mapa de Ubicación (Puebla, Puebla) -->
+<div class="rounded-xl overflow-hidden border border-[#E5D3B3] shadow-xs h-56 bg-[#FAF6EE]">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d241378.0980858349!2d-98.35699938057236!3d19.04029887904106!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x85cfc0bd5ebc7a3b%3A0x48a6461de494ad95!2sHeroica%20Puebla%20de%20Zaragoza%2C%20Pue.!5e0!3m2!1ses-419!2smx!4v1797037962288!5m2!1ses-419!2smx" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+</div>
+
+      </div>
+
+      <!-- Columna Derecha: Formulario de Cotización -->
+      <div class="lg:col-span-7 bg-[#FAF6EE] rounded-2xl border border-[#E5D3B3] p-8 sm:p-10">
+        <h2 class="text-2xl font-bold text-[#3D2314] mb-1">Solicitar Cotización</h2>
+        <p class="text-sm text-stone-600 mb-6">
+          Complete los campos y un asesor le responderá a la brevedad.
+        </p>
+
+        <form class="space-y-4" action="https://web3forms.com" method="POST">
+          <input type="hidden" name="access_key" value="TU_ACCESS_KEY" />
+          <input type="hidden" name="subject" value="Nueva Cotización - Grupo Industrial Aries" />
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Nombre completo</label>
+              <input type="text" name="nombre" required placeholder="Nombre del contacto" class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Empresa</label>
+              <input type="text" name="empresa" required placeholder="Razón social o empresa" class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Correo corporativo</label>
+              <input type="email" name="email" required placeholder="correo@empresa.com" class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Teléfono / WhatsApp</label>
+              <input type="tel" name="telefono" required placeholder="222 000 0000" class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold uppercase text-[#3D2314] mb-1.5">Producto(s) y cantidad requerida</label>
+            <textarea name="mensaje" rows="5" required placeholder="Indique los productos, presentación y lugar de entrega..." class="w-full px-4 py-2.5 rounded-lg bg-white border border-[#D6C3B0] text-sm focus:outline-none focus:border-[#B8863B]"></textarea>
+          </div>
+
+          <button type="submit" class="w-full sm:w-auto bg-[#3D2314] hover:bg-[#B8863B] text-white font-semibold px-8 py-3.5 rounded-lg inline-flex items-center justify-center gap-2 transition-colors cursor-pointer">
+            <Send class="w-4 h-4" /> Enviar Solicitud
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+</MainLayout>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const productosElegidos = params.get('productos');
+  const textarea = document.querySelector<HTMLTextAreaElement>('textarea[name="mensaje"]');
+
+  if (productosElegidos && textarea) {
+    const lista = productosElegidos
+      .split(', ')
+      .map((p) => `• ${p} (Cantidad: )`)
+      .join('\n');
+    textarea.value = `Hola, me interesa cotizar los siguientes productos:\n\n${lista}\n\nLugar de entrega: `;
+  }
+</script>

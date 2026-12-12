@@ -5,14 +5,14 @@ const pathname = new URL(Astro.request.url).pathname;
 const navItems = [
   { label: 'Inicio', href: '/' },
   { label: 'Empresa', href: '/empresa' },
-  { label: 'Industrias', href: '/industrias' },
   { label: 'Productos', href: '/productos' },
+  { label: 'Contacto', href: '/contacto' },
 ];
 ---
 
 <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b-2 border-[#B8863B]/40 text-[#3D2314] shadow-xs">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 sm:py-3 flex items-center justify-between gap-2">
-    <!-- Logotipo Oficial Responsivo (Se escala limpio en celular sin cortarse) -->
+    <!-- Logotipo Oficial Responsivo -->
     <a href="/" class="flex items-center gap-2 sm:gap-3.5 group min-w-0">
       <img
         src="/imagenes/icono-a.jpg"
@@ -22,7 +22,7 @@ const navItems = [
 
       <svg
         viewBox="0 0 380 105"
-        class="h-11 sm:h-16 md:h-20 w-auto max-w-[200px] sm:max-w-none overflow-visible"
+        class="h-11 sm:h-16 md:h-20 w-auto max-w-[205px] sm:max-w-none overflow-visible"
         aria-label="Grupo Industrial Aries - Soluciones que impulsan tu industria"
       >
         <defs>
@@ -108,7 +108,7 @@ const navItems = [
       </svg>
     </a>
 
-    <!-- Navegación Escritorio -->
+    <!-- Navegación Escritorio (4 Secciones) -->
     <nav class="hidden lg:flex items-center gap-8">
       {navItems.map((item) => {
         const isActive = pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href));
@@ -130,7 +130,7 @@ const navItems = [
     <!-- Botón Cotizar en Escritorio -->
     <div class="hidden lg:flex items-center gap-3">
       <a
-        href="/productos#cotizar"
+        href="/contacto"
         class="bg-[#3D2314] hover:bg-[#B8863B] text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition-colors shadow-xs"
       >
         Solicitar Cotización
@@ -142,7 +142,7 @@ const navItems = [
       id="mobile-menu-btn"
       type="button"
       aria-label="Abrir menú"
-      class="lg:hidden p-2 rounded-lg text-[#3D2314] hover:bg-[#FAF6EE] border border-[#E5D3B3] shrink-0"
+      class="lg:hidden p-2 rounded-lg text-[#3D2314] hover:bg-[#FAF6EE] border border-[#E5D3B3] shrink-0 cursor-pointer"
     >
       <Menu id="icon-open" class="w-6 h-6" />
       <X id="icon-close" class="w-6 h-6 hidden" />
@@ -166,7 +166,7 @@ const navItems = [
     })}
     <div class="pt-2">
       <a
-        href="/productos#cotizar"
+        href="/contacto"
         class="block w-full text-center bg-[#3D2314] hover:bg-[#B8863B] text-white text-sm font-semibold px-5 py-3 rounded-lg transition-colors"
       >
         Solicitar Cotización
